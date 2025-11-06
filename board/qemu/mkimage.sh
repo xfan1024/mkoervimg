@@ -63,7 +63,7 @@ losetup -d $LOOPDEV
 
 # compress and set ownership (if provided)
 qemu-img convert -f raw -O qcow2 images/oe2509lts-rv64-qemu.img output/oe2509lts-rv64-qemu.qcow2
-cp board/{*.fd,start_vm.sh} output/ 
+cp board/{*.fd,start_*.sh} output/
 if [ -n "$HOSTUID" -a -n "$HOSTGID" ]; then
     cd output/
     chown -R $HOSTUID:$HOSTGID oe2509lts-rv64-qemu.qcow2 RISCV_VIRT_CODE.fd RISCV_VIRT_VARS.fd start_vm.sh start_rvsp-ref.sh

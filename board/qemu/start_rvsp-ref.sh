@@ -41,7 +41,7 @@ echo ${YELLOW}:: Tip: If \'ping\' reports permission error, try reinstalling \'i
 echo ${YELLOW}:: HOWTO -\> \'sudo dnf reinstall iputils\' ${RESTORE}
 echo ""
 
-sleep 2
+sleep 1
 
 eval $cmd
 

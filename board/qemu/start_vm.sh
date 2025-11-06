@@ -7,7 +7,7 @@ YELLOW=$(echo -en '\001\033[00;33m\002')
 
 ## Configuration
 vcpu=2
-numamem=2
+numamem=1
 memory=$((numamem*2))
 drive="$(ls *.qcow2)"
 fw1="RISCV_VIRT_CODE.fd"
