@@ -8,7 +8,7 @@ YELLOW=$(echo -en '\001\033[00;33m\002')
 ## Configuration
 vcpu=4
 memory=8
-drive=oe2403lts-rv64-qemu.qcow2
+drive="$(ls *.qcow2)"
 fw1="RISCV_VIRT_CODE.fd"
 fw2="RISCV_VIRT_VARS.fd"
 ssh_port=12055
@@ -20,10 +20,6 @@ opt_netdev="-netdev user,id=usernet,hostfwd=tcp::$ssh_port-:22"
 cmd="qemu-system-riscv64 \
   $opt_graphic -machine virt,pflash0=pflash0,pflash1=pflash1,acpi=off \
   -smp "$vcpu" -m "$memory"G \
-  -object memory-backend-ram,size=4G,id=ram1 \
-  -numa node,memdev=ram1 \
-  -object memory-backend-ram,size=4G,id=ram2 \
-  -numa node,memdev=ram2 \
   -blockdev node-name=pflash0,driver=file,read-only=on,filename="$fw1" \
   -blockdev node-name=pflash1,driver=file,filename="$fw2" \
   -drive file="$drive",format=qcow2,id=hd0,if=none \
