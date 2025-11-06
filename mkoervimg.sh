@@ -15,7 +15,7 @@ EOF
 
 # Build image in openeuler-docker/ and export filesystem to output/rootfs.tar
 update_rootfs() {
-  local img=xfan1024/openeuler-desktop:24.03-lts-riscv64
+  local img=xfan1024/openeuler-desktop:25.09
   mkdir -p "output"
   ( cd "openeuler-docker" && docker build . -t $img )
   container_id=$(docker create $img)
