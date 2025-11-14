@@ -107,7 +107,7 @@ mkimage() {
       "${vols_and_env[@]}" \
       $privileged_opt \
       --name "$container_name" \
-      xfan1024/genimage:v16 \
+      xfan1024/genimage:v19 \
       tail -f /dev/null
 
     echo "Container '$container_name' created. To start it later run: docker start $container_name"
@@ -117,7 +117,7 @@ mkimage() {
       --name "$container_name" \
       "${vols_and_env[@]}" \
       $privileged_opt \
-      xfan1024/genimage:v16 \
+      xfan1024/genimage:v19 \
       bash board/mkimage.sh
   fi
 }

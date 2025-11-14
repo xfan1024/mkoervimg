@@ -12,8 +12,8 @@ drive="$(ls *.qcow2)"
 fw1="RISCV_VIRT_CODE.fd"
 fw2="RISCV_VIRT_VARS.fd"
 ssh_port=12055
-opt_graphic="-nographic"
-#opt_graphic="--display gtk --serial stdio"
+#opt_graphic="-nographic"
+opt_graphic="--display gtk --serial mon:stdio"
 opt_netdev="-netdev user,id=usernet,hostfwd=tcp::$ssh_port-:22"
 #opt_netdev="-netdev tap,id=usernet,ifname=tap-vm0,script=no,downscript=no"
 
